@@ -1,8 +1,10 @@
-class Ball{
+class Ball {
 
   PVector position;
   PVector velocity;
   PVector acceleration;
+
+  float radius = 13;
 
   float maxspeed = 4.5;
   float magni = 0.35;
@@ -33,6 +35,6 @@ class Ball{
   void display() {
     fill(255);
     noStroke();
-    ellipse(position.x, position.y, 25, 25);
+    ellipse(position.x, position.y, radius *2, radius *2);
   }
 }
