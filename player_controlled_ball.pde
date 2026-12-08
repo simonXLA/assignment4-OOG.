@@ -37,4 +37,9 @@ class Ball {
     noStroke();
     ellipse(position.x, position.y, radius *2, radius *2);
   }
+   void reset() {
+    position.set(45, 550);
+    velocity.set(0, 0);
+    acceleration.set(0, 0);
+  }
 }

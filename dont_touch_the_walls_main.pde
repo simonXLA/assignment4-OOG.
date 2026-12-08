@@ -22,10 +22,14 @@ void setup() {
 
 void draw() {
   background (30);
-  ball.display();
   ball.update();
+  ball.display();
 
   for (Wall w : walls) {
     w.display();
+
+    if (w.touches(ball)) {
+      ball.reset();
+    }
   }
 }
