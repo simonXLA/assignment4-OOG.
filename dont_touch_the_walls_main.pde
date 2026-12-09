@@ -1,10 +1,12 @@
 Ball ball;
+Goal goal;
 
 ArrayList<Wall> walls = new ArrayList<Wall>();
 
 void setup() {
   size(600, 600);
   ball = new Ball(45, 550);
+  goal = new Goal(50, 60, 22);
 
   walls.add(new Wall(0, 0, 600, 15));
   walls.add(new Wall(0, 585, 600, 15));
@@ -24,6 +26,7 @@ void draw() {
   background (30);
   ball.update();
   ball.display();
+  goal.display();
 
   for (Wall w : walls) {
     w.display();
@@ -31,5 +34,8 @@ void draw() {
     if (w.touches(ball)) {
       ball.reset();
     }
+  }
+  if (goal.reached(ball)) {
+    ball.reset();
   }
 }
