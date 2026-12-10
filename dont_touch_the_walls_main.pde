@@ -1,3 +1,8 @@
+int PLAYING = 0;
+int LOST = 1;
+int WON = 2;
+int gameState = PLAYING;
+
 Ball ball;
 Goal goal;
 
@@ -23,19 +28,46 @@ void setup() {
 }
 
 void draw() {
-  background (30);
-  ball.update();
-  ball.display();
-  goal.display();
+  background(30);
 
-  for (Wall w : walls) {
-    w.display();
+  if (gameState == PLAYING) {
 
-    if (w.touches(ball)) {
-      ball.reset();
+    ball.update();
+    ball.display();
+    goal.display();
+
+    for (Wall w : walls) {
+      w.display();
+
+      if (w.touches(ball)) {
+        gameState = LOST;
+      }
     }
+
+    if (goal.reached(ball)) {
+      gameState = WON;
+    }
+  } else {
+
+    textAlign(CENTER, CENTER);
+    textSize(36);
+    fill(255);
+
+    if (gameState == LOST) {
+      background(200, 35, 35);
+      text("GAME OVER", width/2, height/2 - 25);
+    } else if (gameState == WON) {
+      background(35, 180, 75);
+      text("YOU WIN!", width/2, height/2 - 25);
+    }
+
+    textSize(18);
+    text("Press R to restart", width/2, height/2 + 30);
   }
-  if (goal.reached(ball)) {
+}
+void keyPressed() {
+  if (key == 'R' || key == 'r') {
+    gameState = PLAYING;
     ball.reset();
   }
 }
