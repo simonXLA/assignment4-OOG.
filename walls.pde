@@ -32,6 +32,7 @@ class Wall {
     float distance = dist(b.position.x, b.position.y, closestX, closestY);
 
     //checks if the ball is touching the wall
+    //https://processing.org/reference/return.html
     return distance < b.radius;
   }
 }
