@@ -4,7 +4,7 @@ class Goal {
   PVector position;
   float radius;
 
-  //temporary variables for goal so i can place freely on main tab
+  //temporary variables for goal so i can place and size freely on main tab
   Goal(float x, float y, float r) {
     position = new PVector(x, y);
     radius = r;

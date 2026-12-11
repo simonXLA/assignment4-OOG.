@@ -23,6 +23,14 @@ class Ball {
 
   //Updates the ball's movement
   void update() {
+  //code for realistic orbit movement of fish is very similar to video example(because there is only one way to do it).
+  //i did not directly copy the code and instead used it as a reference.
+  //i will cite it here.
+
+  //Shiffman, D. [The Coding Train]. (2015, july 30).
+  //1.6: Vectors: Acceleration towards Mouse - The Nature of Code [video].YouTube.
+  //https://www.youtube.com/watch?v=7eBLAgT0yUs&list=PLRqwX-V7Uu6aFlwukCmDf0-1-uSR7mklK&index=12
+
     PVector mouse = new PVector(mouseX, mouseY);
     PVector follow = PVector.sub(mouse, position);
 

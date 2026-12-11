@@ -18,7 +18,7 @@ void setup() {
   ball = new Ball(45, 550);
   goal = new Goal(50, 60, 22);
 
-  //outer boundaries
+  //outer walls
   walls.add(new Wall(0, 0, 600, 15));
   walls.add(new Wall(0, 585, 600, 15));
   walls.add(new Wall(0, 0, 15, 600));
@@ -44,7 +44,12 @@ void draw() {
     ball.update();
     ball.display();
     goal.display();
-    // enhanced loop for each wall in array list to display each wall
+  
+  // enhanced loop for each wall in array list to display each wall
+    
+  //Shiffman, D. [The Coding Train]. (2015, july 30).
+  //4.2: ArrayLists in Processing - The Nature of Code [video].YouTube.
+  //https://www.youtube.com/watch?v=HnSJZ4qTcwY&list=PLRqwX-V7Uu6aFlwukCmDf0-1-uSR7mklK&index=26
     for (Wall w : walls) {
       w.display();
 
@@ -57,7 +62,7 @@ void draw() {
     if (goal.reached(ball)) {
       gameState = WON;
     }
-  } else {
+  } 
 
     //set text preferences
     textAlign(CENTER, CENTER);
@@ -77,7 +82,7 @@ void draw() {
     textSize(18);
     text("Press R to restart", width/2, height/2 + 30);
   }
-}
+
 
 //press r to restart game to playing gamestate
 void keyPressed() {
